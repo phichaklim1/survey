@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>แบบสอบถามความเห็น: ตารางคัดหุ้น vs เว็บค้นหาหุ้น</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0f13;--card:#131a21;--muted:#8ea0b5;--accent:#2dd4bf;--text:#e6eef6;--danger:#ef4444}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans Thai",sans-serif;background:var(--bg);color:var(--text)}
+    .container{max-width:980px;margin:32px auto;padding:0 16px}
+    .title{font-size:clamp(22px,3.6vw,34px);font-weight:700;letter-spacing:.2px;margin:0 0 8px}
+    .subtitle{color:var(--muted);margin:0 0 24px;font-size:14px}
+    .card{background:linear-gradient(180deg,#121921,#0f151c);border:1px solid #223040;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:22px;margin-bottom:20px}
+    fieldset{border:none;margin:0 0 18px;padding:0}
+    legend{font-weight:600;margin-bottom:10px}
+    .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+    .radio{display:flex;align-items:center;gap:8px;background:#0f151c;border:1px solid #253443;border-radius:12px;padding:10px 12px;cursor:pointer}
+    .radio input{accent-color:var(--accent);width:18px;height:18px}
+    textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid #253443;background:#0f151c;color:var(--text);padding:12px;resize:vertical}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{appearance:none;border:1px solid #2b3b4e;background:#15202b;color:var(--text);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
+    .btn:hover{background:#192734}
+    .btn.primary{background:var(--accent);border-color:transparent;color:#09211d}
+    .btn.primary:hover{filter:brightness(.95)}
+    .btn.danger{border-color:transparent;background:var(--danger)}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:16px}
+    .grid-2{grid-template-columns:1fr;}
+    @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}}
+    table{width:100%;border-collapse:collapse;background:#0f151c;border:1px solid #243443;border-radius:12px;overflow:hidden}
+    th,td{padding:10px 12px;border-bottom:1px solid #223040;vertical-align:top}
+    th{background:#10202a;text-align:left}
+    tr:last-child td{border-bottom:none}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #233647;border-radius:999px;background:#0f151c}
+    .count{font-weight:700}
+    .footer-note{font-size:12px;color:var(--muted)}
+  </style>
+  <!-- SheetJS for Excel export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">แบบสอบถามความเห็น: ตารางคัดหุ้น vs เว็บค้นหาหุ้น</h1>
+    <p class="subtitle">กรุณาตอบคำถามด้านล่าง แล้วกด <strong>บันทึกคำตอบ</strong>. สามารถบันทึกหลายความเห็นต่อเนื่องได้ในเครื่องเดียวกัน จากนั้นกด <strong>ดาวน์โหลดผลเป็น Excel</strong> เพื่อส่งไฟล์กลับมา</p>
+
+    <form id="surveyForm" class="card" autocomplete="off">
+      <fieldset>
+        <legend>1) คุณได้ใช้ประโยชน์จากตารางคัดหุ้นที่ส่งให้ทุกวันหรือไม่ <span class="muted">(เลือก 1 ข้อ)</span></legend>
+        <div class="options">
+          <label class="radio"><input type="radio" name="q1" value="ใช้ทุกวัน" required> ใช้ทุกวัน</label>
+          <label class="radio"><input type="radio" name="q1" value="นานๆใช้ที" required> นานๆใช้ที</label>
+          <label class="radio"><input type="radio" name="q1" value="ไม่เคยใช้" required> ไม่เคยใช้</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2) คุณได้ลองใช้เว็บค้นหาหุ้นตัวล่าสุดหรือยัง <span class="muted">(เลือก 1 ข้อ)</span></legend>
+        <div class="options">
+          <label class="radio"><input type="radio" name="q2" value="ใช้แล้ว" required> ใช้แล้ว</label>
+          <label class="radio"><input type="radio" name="q2" value="ยังไม่ได้ใช้" required> ยังไม่ได้ใช้</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3) เมื่อเปรียบเทียบกับเว็บค้นหาหุ้นตัวล่าสุด คุณคิดว่ายังจำเป็นต้องใช้ตารางคัดหุ้นหรือ <span class="muted">(เลือก 1 ข้อ)</span></legend>
+        <div class="options">
+          <label class="radio"><input type="radio" name="q3" value="จำเป็นอยู่" required> จำเป็นอยู่</label>
+          <label class="radio"><input type="radio" name="q3" value="ไม่จำเป็นแล้ว" required> ไม่จำเป็นแล้ว</label>
+          <label class="radio"><input type="radio" name="q3" value="ควรจะมีทั้งสองแบบ" required> ควรจะมีทั้งสองแบบ</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4) คุณคิดว่าควรจะมีตารางคัดหุ้นต่อไปหรือไม่ <span class="muted">(เลือก 1 ข้อ)</span></legend>
+        <div class="options">
+          <label class="radio"><input type="radio" name="q4" value="ควร" required> ควร</label>
+          <label class="radio"><input type="radio" name="q4" value="ไม่ควร" required> ไม่ควร</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5) ข้อแนะนำเพิ่มเติม <span class="muted">(ถ้าไม่มี ปล่อยว่างได้)</span></legend>
+        <textarea name="q5" id="q5" placeholder="พิมพ์ข้อเสนอแนะที่นี่..."></textarea>
+      </fieldset>
+
+      <div class="row">
+        <button type="submit" class="btn primary">บันทึกคำตอบ</button>
+        <button type="reset" class="btn">ล้างฟอร์ม</button>
+      </div>
+      <p class="footer-note" style="margin-top:10px">ข้อมูลจะถูกเก็บไว้ในเครื่องนี้ (localStorage) จนกว่าจะลบ</p>
+    </form>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div class="pill">จำนวนคำตอบทั้งหมด: <span id="totalCount" class="count">0</span></div>
+          <div class="row">
+            <button id="downloadXlsx" class="btn primary" type="button">ดาวน์โหลดผลเป็น Excel</button>
+            <button id="clearAll" class="btn danger" type="button" title="ลบข้อมูลทั้งหมดในเครื่องนี้">ลบข้อมูลทั้งหมด</button>
+          </div>
+        </div>
+        <div style="overflow:auto">
+          <table id="dataTable">
+            <thead>
+              <tr>
+                <th style="white-space:nowrap">เวลาบันทึก</th>
+                <th>ข้อ 1</th>
+                <th>ข้อ 2</th>
+                <th>ข้อ 3</th>
+                <th>ข้อ 4</th>
+                <th>ข้อ 5 (ข้อเสนอแนะ)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 style="margin-top:0">สรุปผลแบบรวดเร็ว</h3>
+        <div id="summary"></div>
+      </section>
+    </div>
+
+    <p class="footer-note">หมายเหตุ: ไฟล์ที่สร้างเป็น <strong>.xlsx</strong> เปิดได้ด้วย Excel, Numbers หรือ Google Sheets</p>
+  </div>
+
+  <script>
+    // ----- State & Persistence -----
+    const STORAGE_KEY = 'surveyData-stocks';
+    let data = [];
+
+    const load = () => {
+      try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); } catch { data = []; }
+    };
+    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+    // ----- Utilities -----
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const nowLocalISO = () => {
+      const d = new Date(); const pad=n=>String(n).padStart(2,'0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    };
+
+    // basic sanitization to avoid formula injection in Excel
+    const sanitize = (txt='') => {
+      if (typeof txt !== 'string') return '';
+      const trimmed = txt.trim();
+      if (/^[=+\-@]/.test(trimmed)) return "'" + trimmed; // prefix apostrophe
+      return trimmed;
+    };
+
+    const QUESTIONS = [
+      { key:'q1', label:'1) ใช้ประโยชน์จากตารางคัดหุ้นทุกวันหรือไม่', options:['ใช้ทุกวัน','นานๆใช้ที','ไม่เคยใช้'] },
+      { key:'q2', label:'2) ได้ลองใช้เว็บค้นหาหุ้นตัวล่าสุดหรือยัง', options:['ใช้แล้ว','ยังไม่ได้ใช้'] },
+      { key:'q3', label:'3) เทียบกับเว็บค้นหาหุ้น ยังจำเป็นต้องมีตารางคัดหุ้นหรือไม่', options:['จำเป็นอยู่','ไม่จำเป็นแล้ว','ควรจะมีทั้งสองแบบ'] },
+      { key:'q4', label:'4) ควรจะมีตารางคัดหุ้นต่อไปหรือไม่', options:['ควร','ไม่ควร'] },
+      { key:'q5', label:'5) ข้อแนะนำเพิ่มเติม', options:[] }
+    ];
+
+    // ----- Rendering -----
+    const renderTable = () => {
+      const tbody = $('#dataTable tbody');
+      tbody.innerHTML = '';
+      data.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${row.timestamp}</td>
+          <td>${row.q1}</td>
+          <td>${row.q2}</td>
+          <td>${row.q3}</td>
+          <td>${row.q4}</td>
+          <td>${row.q5?.replace(/\n/g,'<br>')||''}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      $('#totalCount').textContent = data.length;
+    };
+
+    const countByOption = (key, options) => {
+      const counts = Object.fromEntries(options.map(o=>[o,0]));
+      data.forEach(r => { const v = r[key]; if (v in counts) counts[v]++; });
+      return counts;
+    };
+
+    const renderSummary = () => {
+      const host = $('#summary');
+      host.innerHTML = '';
+      QUESTIONS.slice(0,4).forEach(q => {
+        const counts = countByOption(q.key, q.options);
+        const total = Object.values(counts).reduce((a,b)=>a+b,0) || 0;
+        const table = document.createElement('table');
+        table.innerHTML = '<thead><tr><th style="width:45%">'+q.label+'</th><th>จำนวน</th><th>%</th></tr></thead>';
+        const tb = document.createElement('tbody');
+        q.options.forEach(opt => {
+          const n = counts[opt]||0;
+          const pct = total? ((n*100/total).toFixed(1)+'%') : '-';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${opt}</td><td>${n}</td><td>${pct}</td>`;
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        host.appendChild(table);
+        host.appendChild(document.createElement('br'));
+      });
+    };
+
+    // ----- Form Handling -----
+    const form = $('#surveyForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const requiredGroups = ['q1','q2','q3','q4'];
+      for (const name of requiredGroups){
+        if (!$(`input[name="${name}"]:checked`)){
+          alert('กรุณาเลือกคำตอบให้ครบทุกข้อก่อนบันทึก');
+          return;
+        }
+      }
+      const row = {
+        timestamp: nowLocalISO(),
+        q1: $(`input[name="q1"]:checked`).value,
+        q2: $(`input[name="q2"]:checked`).value,
+        q3: $(`input[name="q3"]:checked`).value,
+        q4: $(`input[name="q4"]:checked`).value,
+        q5: sanitize($('#q5').value)
+      };
+      data.push(row);
+      save();
+      renderTable();
+      renderSummary();
+      form.reset();
+      alert('บันทึกคำตอบเรียบร้อย');
+    });
+
+    // ----- Clear All -----
+    $('#clearAll').addEventListener('click', () => {
+      if (!confirm('ยืนยันลบข้อมูลทั้งหมดในเครื่องนี้?')) return;
+      data = [];
+      save();
+      renderTable();
+      renderSummary();
+    });
+
+    // ----- Excel Export -----
+    function buildSummarySheet(){
+      const rows = [];
+      QUESTIONS.slice(0,4).forEach(q => {
+        rows.push([q.label,'ตัวเลือก','จำนวน','เปอร์เซ็นต์']);
+        const counts = countByOption(q.key, q.options);
+        const total = Object.values(counts).reduce((a,b)=>a+b,0) || 0;
+        q.options.forEach(opt => {
+          const n = counts[opt]||0; const pct = total? (n*100/total) : 0;
+          rows.push(['', opt, n, pct/100]);
+        });
+        rows.push(['','','','']);
+      });
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      // format percentage column
+      const range = XLSX.utils.decode_range(ws['!ref']);
+      for(let R=0; R<=range.e.r; R++){
+        const cell = ws[XLSX.utils.encode_cell({r:R,c:3})];
+        if (cell && typeof cell.v === 'number') cell.z = '0.0%';
+      }
+      return ws;
+    }
+
+    function exportExcel(){
+      if (data.length === 0){
+        alert('ยังไม่มีคำตอบให้ส่งออก');
+        return;
+      }
+      const rows = data.map(r => ({
+        'เวลาบันทึก': r.timestamp,
+        'ข้อ1: ใช้ตารางคัดหุ้นหรือไม่': r.q1,
+        'ข้อ2: ใช้เว็บค้นหาหุ้นล่าสุดหรือยัง': r.q2,
+        'ข้อ3: ยังจำเป็นต้องมีตารางคัดหุ้นหรือไม่': r.q3,
+        'ข้อ4: ควรมีตารางคัดหุ้นต่อไปหรือไม่': r.q4,
+        'ข้อ5: ข้อเสนอแนะ': r.q5 || ''
+      }));
+      const wb = XLSX.utils.book_new();
+      const ws1 = XLSX.utils.json_to_sheet(rows, {header:Object.keys(rows[0])});
+      XLSX.utils.book_append_sheet(wb, ws1, 'Responses');
+      const ws2 = buildSummarySheet();
+      XLSX.utils.book_append_sheet(wb, ws2, 'Summary');
+      const fname = 'survey_feedback.xlsx';
+      XLSX.writeFile(wb, fname);
+    }
+
+    $('#downloadXlsx').addEventListener('click', exportExcel);
+
+    // ----- Init -----
+    load();
+    renderTable();
+    renderSummary();
+  </script>
+</body>
+</html>
